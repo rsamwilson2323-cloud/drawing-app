@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Lumen Draw — Vector Editor</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body data-theme="dark">
+    <header class="topbar glass">
+      <div class="brand">
+        <span class="logo">◆</span>
+        <span>Lumen Draw</span>
+      </div>
+      <div class="topbar-actions">
+        <button data-action="undo" title="Undo (Ctrl+Z)">↶</button>
+        <button data-action="redo" title="Redo (Ctrl+Shift+Z)">↷</button>
+        <span class="sep"></span>
+        <button data-action="zoom-out" title="Zoom out">−</button>
+        <span id="zoom-label" class="zoom-label">100%</span>
+        <button data-action="zoom-in" title="Zoom in">+</button>
+        <button data-action="zoom-fit" title="Fit / Reset">⤢</button>
+        <span class="sep"></span>
+        <button data-action="import-image" title="Import image">🖼</button>
+        <input type="file" id="file-input" accept="image/*" hidden />
+        <span class="sep"></span>
+        <button data-action="export-png">PNG</button>
+        <button data-action="export-svg">SVG</button>
+        <button data-action="export-json">JSON</button>
+        <button data-action="import-json">Load</button>
+        <input type="file" id="json-input" accept="application/json" hidden />
+        <span class="sep"></span>
+        <button data-action="toggle-theme" title="Toggle theme">☾</button>
+      </div>
+    </header>
+
+    <aside class="toolbar glass" id="toolbar">
+      <button class="tool active" data-tool="select" title="Select (V)">▲</button>
+      <button class="tool" data-tool="hand" title="Pan (H / Space)">✋</button>
+      <div class="tool-sep"></div>
+      <button class="tool" data-tool="pencil" title="Pencil (P)">✎</button>
+      <button class="tool" data-tool="brush" title="Brush (B)">🖌</button>
+      <button class="tool" data-tool="eraser" title="Eraser (E)">🧽</button>
+      <div class="tool-sep"></div>
+      <button class="tool" data-tool="line" title="Line (L)">╱</button>
+      <button class="tool" data-tool="arrow" title="Arrow (A)">➜</button>
+      <button class="tool" data-tool="rectangle" title="Rectangle (R)">▭</button>
+      <button class="tool" data-tool="ellipse" title="Ellipse (O)">◯</button>
+      <button class="tool" data-tool="triangle" title="Triangle">△</button>
+      <button class="tool" data-tool="diamond" title="Diamond">◇</button>
+      <button class="tool" data-tool="star" title="Star">★</button>
+      <button class="tool" data-tool="heart" title="Heart">♥</button>
+      <div class="tool-sep"></div>
+      <button class="tool" data-tool="text" title="Text (T)">T</button>
+    </aside>
+
+    <main class="canvas-wrap" id="canvas-wrap">
+      <canvas id="canvas-bg"></canvas>
+      <canvas id="canvas-main"></canvas>
+      <canvas id="canvas-overlay"></canvas>
+      <div class="hud" id="hud"></div>
+      <textarea id="text-editor" class="text-editor" hidden></textarea>
+    </main>
+
+    <aside class="rightpanel glass">
+      <div class="panel">
+        <div class="panel-head">
+          <span>Properties</span>
+          <span id="prop-count" class="muted"></span>
+        </div>
+        <div id="properties" class="properties"></div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <span>Layers</span>
+          <span class="muted">(top = front)</span>
+        </div>
+        <ul id="layers-list" class="layers-list"></ul>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <span>History</span>
+          <button class="mini" data-action="clear-history" title="Clear history">clear</button>
+        </div>
+        <ul id="history-list" class="history-list"></ul>
+      </div>
+    </aside>
+
+    <div id="context-menu" class="context-menu glass" hidden></div>
+    <div id="status" class="status glass"><span id="status-pos">x: 0, y: 0</span></div>
+
+    <script type="module" src="./js/main.js"></script>
+  </body>
+</html>

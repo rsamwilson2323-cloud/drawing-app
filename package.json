@@ -1,0 +1,12 @@
+{
+  "name": "drawing-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Professional vector drawing application (vanilla JS + HTML5 Canvas).",
+  "scripts": {
+    "start": "http-server . -p 8080 -c-1 -o"
+  },
+  "dependencies": {
+    "http-server": "^14.1.1"
+  }
+}
